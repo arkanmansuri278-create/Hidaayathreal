@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HIDAAYATH Admin + Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0b;--gold:#c9a14a;--text:#f5f2ec}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins}
+body{background:var(--bg);color:var(--text)}
+header{padding:20px 40px;border-bottom:1px solid #222;display:flex;justify-content:space-between}
+h1{font-family:'Playfair Display';color:var(--gold)}
+nav button{background:none;border:1px solid var(--gold);color:var(--gold);padding:8px 16px;cursor:pointer}
+section{padding:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.card{background:#111;border-radius:16px;overflow:hidden}
+.card img{width:100%;height:280px;object-fit:cover}
+.card div{padding:14px}
+.brand{color:var(--gold);font-size:12px}
+.admin{display:none}
+input,select{width:100%;padding:10px;margin:6px 0;background:#111;border:1px solid #333;color:white}
+</style>
+</head>
+<body>
+
+<header>
+<h1>HIDAAYATH</h1>
+<nav>
+<button onclick="showStore()">Store</button>
+<button onclick="showAdmin()">Admin</button>
+</nav>
+</header>
+
+<section id="store">
+<h2>Luxury Baggy Collection (1000+)</h2>
+<div class="grid" id="products"></div>
+</section>
+
+<section id="admin" class="admin">
+<h2>Admin Panel</h2>
+<input id="name" placeholder="Product Name">
+<select id="brand">
+<option>ZARA</option><option>NYKAA</option><option>H&M</option>
+<option>GUCCI</option><option>PRADA</option>
+</select>
+<input id="price" placeholder="Price">
+<button onclick="addProduct()">Add Product</button>
+</section>
+
+<script>
+let products=[];
+const brands=["ZARA","NYKAA","H&M","GUCCI","PRADA"];
+for(let i=1;i<=1000;i++){
+products.push({
+name:`Baggy Wear ${i}`,
+brand:brands[i%brands.length],
+price:1499+(i%10)*300,
+img:`https://source.unsplash.com/600x800/?baggy,streetwear&sig=${i}`
+});
+}
+const productsDiv=document.getElementById('products');
+function render(){
+productsDiv.innerHTML='';
+products.forEach(p=>{
+productsDiv.innerHTML+=`
+<div class="card">
+<img src="${p.img}">
+<div>
+<div class="brand">${p.brand}</div>
+<div>${p.name}</div>
+<div>₹${p.price}</div>
+</div>
+</div>`;
+});
+}
+render();
+
+function showAdmin(){
+store.style.display='none';
+admin.style.display='block';
+}
+function showStore(){
+admin.style.display='none';
+store.style.display='block';
+}
+function addProduct(){
+products.push({
+name:name.value,
+brand:brand.value,
+price:price.value,
+img:'https://source.unsplash.com/600x800/?fashion'
+});
+render();
+alert("Product Added");
+}
+</script>
+
+</body>
+</html>
